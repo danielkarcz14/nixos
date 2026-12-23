@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "org.qogir.battery",
+        "Name": "Battery Percentage",
+        "Category": "System Information",
+        "Icon": "battery",
+        "License": "MIT",
+        "Authors": [{ "Name": "daniel" }]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

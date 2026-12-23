@@ -3,8 +3,7 @@
     home-manager.users.daniel = {
       home.packages = with pkgs; [
         fastfetch
-        neovim
-        zed-editor
+        jetbrains.clion
         tree-sitter
         gcc
         gdb

@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "org.qogir.search",
+        "Name": "Search Button",
+        "Category": "Launchers",
+        "Icon": "search",
+        "License": "MIT",
+        "Authors": [{ "Name": "daniel" }]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

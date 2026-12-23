@@ -15,7 +15,7 @@
     };
 
     home-manager.users.daniel = {lib, pkgs, ...}: let
-      wallpaper = "/home/daniel/Pictures/wallpapers/y4cxvsb8hbk71.png";
+      wallpaper = "${./theme/wallpaper.jpg}";
     in {
       imports = [inputs.noctalia.homeModules.default];
 
@@ -24,13 +24,13 @@
       home.activation.noctaliaSettings = lib.hm.dag.entryAfter ["writeBoundary"] ''
         f="$HOME/.local/state/noctalia/settings.toml"
         if [ -L "$f" ]; then rm "$f"; fi
-        # GUI settings override config.toml. Nix owns the entire lockscreen
-        # layout, so discard only its GUI overrides and keep every other tweak.
-        if [ -f "$f" ] && ${pkgs.gnugrep}/bin/grep -q '^\[lockscreen_widgets\]$' "$f"; then
+        # GUI settings override config.toml. Nix owns the lockscreen layout and
+        # wallpaper, so discard only their GUI overrides and keep every other tweak.
+        if [ -f "$f" ] && ${pkgs.gnugrep}/bin/grep -qE '^\[(lockscreen_widgets|wallpaper)\]$' "$f"; then
           tmp=$(${pkgs.coreutils}/bin/mktemp "$f.XXXXXX")
           ${pkgs.gawk}/bin/awk '
-            /^\[lockscreen_widgets\]$/ { skip = 1; next }
-            skip && /^\[/ && !/^\[lockscreen_widgets\./ { skip = 0 }
+            /^\[(lockscreen_widgets|wallpaper)\]$/ { skip = 1; next }
+            skip && /^[[:space:]]*\[/ && !/^[[:space:]]*\[(lockscreen_widgets|wallpaper)\./ { skip = 0 }
             !skip { print }
           ' "$f" > "$tmp"
           ${pkgs.coreutils}/bin/mv "$tmp" "$f"
@@ -64,6 +64,7 @@
 
           wallpaper = {
             enabled = true;
+            fill_mode = "fit";
             default.path = wallpaper;
             monitors.DP-2.path = wallpaper;
           };

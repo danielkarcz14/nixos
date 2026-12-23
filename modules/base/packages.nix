@@ -6,7 +6,6 @@
       neovim
       btop
       git
-      pfetch
       tealdeer
       pciutils
       usbutils

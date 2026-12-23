@@ -38,6 +38,7 @@
 
         shortcuts = {
           "services/org.kde.krunner.desktop"._launch = ["Meta+Space" "Meta+D"];
+          "services/org.kde.dolphin.desktop"._launch = "Meta+E";
 
           ksmserver = {
             "Lock Session" = "Meta+Escape";
@@ -50,6 +51,7 @@
             "Window Fullscreen" = "Meta+Shift+F";
             "Show Desktop" = "none";
             "Edit Tiles" = "none";
+            "Overview" = "Meta+Tab";
 
             "Switch Window Left" = ["Meta+Left" "Meta+H"];
             "Switch Window Right" = ["Meta+Right" "Meta+L"];
@@ -60,6 +62,17 @@
             "Window Quick Tile Right" = ["Meta+Shift+Right" "Meta+Shift+L"];
             "Window Quick Tile Top" = ["Meta+Shift+Up" "Meta+Shift+K"];
             "Window Quick Tile Bottom" = ["Meta+Shift+Down" "Meta+Shift+J"];
+
+            "Switch to Next Desktop" = "Meta+U";
+            "Switch to Previous Desktop" = "Meta+I";
+            "Window to Next Desktop" = "Meta+Ctrl+U";
+            "Window to Previous Desktop" = "Meta+Ctrl+I";
+            "Switch to Desktop 1" = "Meta+1";
+            "Switch to Desktop 2" = "Meta+2";
+            "Switch to Desktop 3" = "Meta+3";
+            "Window to Desktop 1" = "Meta+Ctrl+1";
+            "Window to Desktop 2" = "Meta+Ctrl+2";
+            "Window to Desktop 3" = "Meta+Ctrl+3";
           };
         };
       };

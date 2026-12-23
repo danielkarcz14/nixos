@@ -11,6 +11,7 @@
           jq
           qalculate-gtk
           libreoffice
+          obsidian
         ];
 
         xdg.mimeApps.defaultApplications = {
