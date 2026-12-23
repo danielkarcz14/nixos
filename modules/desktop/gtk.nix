@@ -3,6 +3,10 @@
     home-manager.users.daniel = {
       gtk = {
         enable = true;
+        font = {
+          name = "Inter";
+          size = 10;
+        };
         iconTheme = {
           name = "Papirus-Dark";
           package = pkgs.papirus-icon-theme;
