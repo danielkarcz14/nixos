@@ -19,8 +19,6 @@
     in {
       imports = [inputs.noctalia.homeModules.default];
 
-      xdg.configFile."noctalia/templates/neovim.lua".source = ./theme/neovim-palette.lua;
-
       home.activation.noctaliaSettings = lib.hm.dag.entryAfter ["writeBoundary"] ''
         f="$HOME/.local/state/noctalia/settings.toml"
         if [ -L "$f" ]; then rm "$f"; fi
@@ -44,6 +42,7 @@
           shell = {
             font_family = "JetBrains Mono";
             greeter_sync.auto_sync = true;
+            screenshot.directory = "~/Screenshots";
           };
 
           theme = {
@@ -52,21 +51,12 @@
             wallpaper_scheme = "m3-content";
             builtin = "Catppuccin";
             community_palette = "Everforest Alt";
-            templates = {
-              enable_builtin_templates = true;
-              builtin_ids = ["ghostty"];
-              user.neovim = {
-                input_path = "$XDG_CONFIG_HOME/noctalia/templates/neovim.lua";
-                output_path = "$XDG_CACHE_HOME/noctalia/neovim-palette.lua";
-              };
-            };
           };
 
           wallpaper = {
             enabled = true;
             fill_mode = "fit";
             default.path = wallpaper;
-            monitors.DP-2.path = wallpaper;
           };
 
           location.auto_locate = true;
@@ -115,7 +105,7 @@
             pinned = [
               "spotify"
               "firefox"
-              "pcmanfm"
+              "org.gnome.Nautilus"
               "slack"
               "teams-for-linux"
               "chrome-faolnafnngnfdaknnbpnkhgohbobgegn-Default"

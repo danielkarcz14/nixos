@@ -11,11 +11,6 @@
       ];
     };
 
-    nixpkgs.config = {
-      allowUnfree = true;
-      permittedInsecurePackages = [
-        "libsoup-2.74.3"
-      ];
-    };
+    nixpkgs.config.allowUnfree = true;
   };
 }

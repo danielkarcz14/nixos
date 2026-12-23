@@ -10,7 +10,6 @@
       };
 
       home.packages = with pkgs; [
-        hicolor-icon-theme
         adwaita-icon-theme
       ];
     };

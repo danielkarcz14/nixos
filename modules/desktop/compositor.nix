@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.desktop = {pkgs, ...}: {
+  flake.modules.nixos.desktop = {
     services.xserver.enable = true;
 
     services.displayManager.noctalia-greeter = {
@@ -8,8 +8,9 @@
       settings.keyboard.layout = "us";
     };
 
+    # Also enables xdg.portal (gnome + gtk), gnome-keyring and sets niri as
+    # the default session.
     programs.niri.enable = true;
-    services.displayManager.defaultSession = "niri";
 
     services.xserver.xkb = {
       layout = "us,cz";
@@ -17,18 +18,7 @@
       options = "grp:alt_shift_toggle";
     };
 
-    environment.sessionVariables = {
-      NIXOS_OZONE_WL = "1";
-      MOZ_ENABLE_WAYLAND = "1";
-    };
-
-    xdg.portal = {
-      enable = true;
-      extraPortals = with pkgs; [
-        xdg-desktop-portal-gtk
-        xdg-desktop-portal-gnome
-      ];
-    };
+    environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
     home-manager.users.daniel = {
       wayland.windowManager.niri = {

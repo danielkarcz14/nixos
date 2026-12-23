@@ -5,7 +5,6 @@
       wget
       neovim
       btop
-      git
       tealdeer
       pciutils
       usbutils

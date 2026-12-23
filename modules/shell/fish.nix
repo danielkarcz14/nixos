@@ -14,9 +14,9 @@
         ff = "fastfetch";
       };
 
-      functions.faktura = ''"$HOME/Downloads/osvc_prehled/fakturace_ds/faktury_vydane/faktura.sh" $argv'';
       functions = {
         fish_greeting = "";
+        faktura = ''"$HOME/Downloads/osvc_prehled/fakturace_ds/faktury_vydane/faktura.sh" $argv'';
       };
     };
   };
