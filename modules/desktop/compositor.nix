@@ -8,8 +8,8 @@
       settings.keyboard.layout = "us";
     };
 
-    # Also enables xdg.portal (gnome + gtk), gnome-keyring and sets niri as
-    # the default session.
+    # Also enables xdg.portal (gnome + gtk) and gnome-keyring. niri stays as a
+    # fallback session; Hyprland (hyprland.nix) is the default.
     programs.niri.enable = true;
 
     services.xserver.xkb = {
