@@ -9,6 +9,13 @@
     };
 
     programs.niri.enable = true;
+    services.displayManager.defaultSession = "niri";
+
+    services.xserver.xkb = {
+      layout = "us,cz";
+      variant = ",qwerty";
+      options = "grp:alt_shift_toggle";
+    };
 
     environment.sessionVariables = {
       NIXOS_OZONE_WL = "1";

@@ -15,7 +15,6 @@ in {
       nixos.dev
       nixos.docker
       nixos.software
-      nixos.plasma
       nixos.fingerprint
 
       ../../hosts/laptop/hardware-configuration.nix
