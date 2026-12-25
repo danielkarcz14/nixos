@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.desktop = {
+  flake.modules.nixos.desktop = {config, ...}: {
     services.xserver.enable = true;
 
     services.displayManager.noctalia-greeter = {
@@ -12,8 +12,10 @@
     # the default session.
     programs.niri.enable = true;
 
-    # noctalia-greeter lists sessions from /run/current-system/sw/share/wayland-sessions.
+    # noctalia-greeter lists sessions from /run/current-system/sw/share/wayland-sessions,
+    # so link every installed session (niri, Plasma) there.
     environment.pathsToLink = ["/share/wayland-sessions"];
+    environment.systemPackages = [config.services.displayManager.sessionData.desktops];
 
     services.xserver.xkb = {
       layout = "us,cz";
