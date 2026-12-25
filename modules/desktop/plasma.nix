@@ -19,6 +19,17 @@
       plasma-browser-integration
     ];
 
+    # Ready-made global themes to browse in System Settings → Colors & Themes →
+    # Global Theme (the chosen one then gets pinned here).
+    environment.systemPackages = with pkgs; [
+      catppuccin-kde
+      nordic
+      qogir-kde
+      whitesur-kde
+      sweet-nova
+      utterly-round-plasma-style
+    ];
+
     home-manager.users.daniel = {lib, ...}: let
       # GNOME Adwaita dark palette, accent = GNOME orange.
       c = {
