@@ -5,7 +5,24 @@
     {
       programs.firefox = {
         enable = true;
-        preferences."browser.fullscreen.autohide" = false;
+        preferences = {
+          "browser.fullscreen.autohide" = false;
+          # Files opened straight from the browser (Citrix .ica tickets) go to
+          # /tmp instead of piling up in ~/Downloads.
+          "browser.download.start_downloads_in_tmp_dir" = true;
+        };
+
+        # Open Citrix launch tickets directly in Citrix Workspace (wfica.desktop
+        # is the system default for application/x-ica) instead of downloading.
+        policies.Handlers = let
+          openWithSystem = {
+            action = "useSystemDefault";
+            ask = false;
+          };
+        in {
+          mimeTypes."application/x-ica" = openWithSystem;
+          extensions.ica = openWithSystem;
+        };
       };
 
       home-manager.users.daniel = {
