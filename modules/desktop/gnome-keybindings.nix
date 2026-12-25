@@ -51,6 +51,7 @@
 
         "org/gnome/settings-daemon/plugins/media-keys" = {
           screensaver = ["<Super>Escape"];
+          logout = ["<Super><Shift>e"];
           custom-keybindings = [terminal files];
         };
         "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/terminal" = {

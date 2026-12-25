@@ -68,6 +68,10 @@
           dynamic-opacity = false;
         };
 
+        # Live blur under the dock; the default static blur (blurred copy of the
+        # wallpaper) went black after shell style reloads.
+        "org/gnome/shell/extensions/blur-my-shell/dash-to-dock".static-blur = false;
+
         # Floating dock at the bottom, app grid button at the end.
         "org/gnome/shell/extensions/dash-to-dock" = {
           dock-position = "BOTTOM";
