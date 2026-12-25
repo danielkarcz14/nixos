@@ -28,6 +28,16 @@
           show-battery-percentage = true;
         };
 
+        # US + Czech (QWERTY) like niri; the layout indicator shows up in the
+        # top bar. Switch with Alt+Shift (as in niri) or Super+Space.
+        "org/gnome/desktop/input-sources" = {
+          sources = [
+            (lib.hm.gvariant.mkTuple ["xkb" "us"])
+            (lib.hm.gvariant.mkTuple ["xkb" "cz+qwerty"])
+          ];
+          xkb-options = ["grp:alt_shift_toggle"];
+        };
+
         "org/gnome/desktop/background" = {
           picture-uri = wallpaper;
           picture-uri-dark = wallpaper;
