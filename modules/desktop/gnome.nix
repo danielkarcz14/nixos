@@ -53,6 +53,8 @@
           running-indicator-style = "DOTS";
           transparency-mode = "FIXED";
           background-opacity = 0.8;
+          # Its Super+1..9 app hotkeys would shadow the workspace shortcuts.
+          hot-keys = false;
         };
       };
 
