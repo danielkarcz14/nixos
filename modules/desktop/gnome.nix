@@ -2,11 +2,19 @@
   # Stock GNOME as a second session next to niri, mainly for work: Mutter
   # supports _NET_WM_FULLSCREEN_MONITORS, so Citrix fullscreen spans all
   # monitors. Look: dark style, purple accent, own wallpaper, Dash to Dock at
-  # the bottom; niri's GTK settings are kept out of it.
+  # the bottom, blurred top bar, desktop widgets; niri's GTK settings are kept
+  # out of it.
   flake.modules.nixos.desktop = {pkgs, ...}: {
     services.desktopManager.gnome.enable = true;
 
-    environment.systemPackages = [pkgs.gnomeExtensions.dash-to-dock];
+    environment.systemPackages = with pkgs.gnomeExtensions; [
+      dash-to-dock
+      blur-my-shell
+      desktop-clock # "Desktop Widgets": pixel clock/date widgets on the desktop
+    ];
+
+    # Pixel font for the desktop widgets.
+    fonts.packages = [pkgs.vt323];
 
     home-manager.users.daniel = {lib, ...}: let
       wallpaper = "file://${./theme/gnome-wallpaper.jpg}";
@@ -17,6 +25,7 @@
         "org/gnome/desktop/interface" = lib.mkForce {
           color-scheme = "prefer-dark";
           accent-color = "purple";
+          show-battery-percentage = true;
         };
 
         "org/gnome/desktop/background" = {
@@ -26,7 +35,11 @@
         };
         "org/gnome/desktop/screensaver".picture-uri = wallpaper;
 
-        "org/gnome/shell".enabled-extensions = ["dash-to-dock@micxgx.gmail.com"];
+        "org/gnome/shell".enabled-extensions = [
+          "dash-to-dock@micxgx.gmail.com"
+          "blur-my-shell@aunetx" # translucent blurred top bar (its default)
+          "azclock@azclock.gitlab.com"
+        ];
 
         # Floating dock at the bottom, app grid button at the end.
         "org/gnome/shell/extensions/dash-to-dock" = {
