@@ -1,6 +1,7 @@
 {...}: {
   # GDM login screen styled like the lock screen: softly blurred wallpaper,
-  # dark style, purple accent, JetBrains Mono, no logo. GDM ignores user
+  # the lock screen's translucent entry/user list, dark style, JetBrains Mono,
+  # no logo. GDM ignores user
   # settings and its background is hard-coded in GNOME Shell's theme, so the
   # theme is patched to load /etc/gdm/background.jpg (gnome-shell gets built
   # locally when it updates; changing the image itself needs no rebuild).
@@ -32,6 +33,36 @@
                 background: #222226 url("file:///etc/gdm/background.jpg");
                 background-size: cover;
                 background-position: center;
+              }
+
+              /* User list and password entry: the lock screen's translucent
+                 white style instead of solid grey with an accent ring. */
+              .login-dialog .login-dialog-prompt-entry {
+                background-color: rgba(250, 250, 251, 0.1);
+                color: rgba(250, 250, 251, 0.7);
+              }
+              .login-dialog .login-dialog-prompt-entry:hover {
+                background-color: rgba(255, 255, 255, 0.14);
+                color: #fafafb;
+              }
+              .login-dialog .login-dialog-prompt-entry:focus {
+                box-shadow: inset 0 0 0 2px rgba(250, 250, 251, 0.32) !important;
+                background-color: rgba(250, 250, 251, 0.12);
+                color: #fafafb;
+              }
+              .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item {
+                background-color: rgba(250, 250, 251, 0.1);
+              }
+              .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:hover {
+                background-color: rgba(255, 255, 255, 0.14);
+              }
+              .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus,
+              .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected {
+                box-shadow: inset 0 0 0 2px rgba(250, 250, 251, 0.32) !important;
+                background-color: rgba(250, 250, 251, 0.12);
+              }
+              .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:active {
+                background-color: rgba(250, 250, 251, 0.18);
               }
               EOF
               done
