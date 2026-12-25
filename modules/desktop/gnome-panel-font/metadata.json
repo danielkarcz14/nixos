@@ -1,0 +1,6 @@
+{
+  "uuid": "panel-font@daniel",
+  "name": "Top bar font",
+  "description": "JetBrains Mono in the top bar, like the Noctalia bar in niri.",
+  "shell-version": ["50"]
+}

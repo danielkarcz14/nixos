@@ -4,6 +4,11 @@
     # Super+R cycles the focused window's width 1/3 -> 1/2 -> 2/3 like niri;
     # GNOME has nothing built in for it (small local extension).
     environment.systemPackages = [
+      # JetBrains Mono in the top bar only (stylesheet-only extension).
+      (pkgs.runCommand "gnome-shell-extension-panel-font" {} ''
+        mkdir -p $out/share/gnome-shell/extensions
+        cp -r ${./gnome-panel-font} $out/share/gnome-shell/extensions/panel-font@daniel
+      '')
       (pkgs.runCommand "gnome-shell-extension-niri-resize" {nativeBuildInputs = [pkgs.glib];} ''
         d=$out/share/gnome-shell/extensions/niri-resize@daniel
         mkdir -p $d

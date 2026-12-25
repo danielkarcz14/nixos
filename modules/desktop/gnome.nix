@@ -50,6 +50,7 @@
           "blur-my-shell@aunetx" # translucent blurred top bar (its default)
           "azclock@azclock.gitlab.com"
           "niri-resize@daniel" # Super+R width presets, see gnome-keybindings.nix
+          "panel-font@daniel" # JetBrains Mono in the top bar
         ];
 
         # Blur behind Ghostty's translucent background (GNOME lacks the blur
