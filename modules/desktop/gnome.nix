@@ -1,12 +1,48 @@
 {...}: {
   # Stock GNOME as a second session next to niri, mainly for work: Mutter
   # supports _NET_WM_FULLSCREEN_MONITORS, so Citrix fullscreen spans all
-  # monitors. Nothing about GNOME itself is configured; the only additions keep
-  # niri's settings from leaking into it.
+  # monitors. Look: dark style, purple accent, own wallpaper, Dash to Dock at
+  # the bottom; niri's GTK settings are kept out of it.
   flake.modules.nixos.desktop = {pkgs, ...}: {
     services.desktopManager.gnome.enable = true;
 
-    home-manager.users.daniel = {
+    environment.systemPackages = [pkgs.gnomeExtensions.dash-to-dock];
+
+    home-manager.users.daniel = {lib, ...}: let
+      wallpaper = "file://${./theme/gnome-wallpaper.jpg}";
+    in {
+      dconf.settings = {
+        # Only these keys; overrides what home-manager's gtk module would write
+        # here (font, icons), which belongs to niri.
+        "org/gnome/desktop/interface" = lib.mkForce {
+          color-scheme = "prefer-dark";
+          accent-color = "purple";
+        };
+
+        "org/gnome/desktop/background" = {
+          picture-uri = wallpaper;
+          picture-uri-dark = wallpaper;
+          picture-options = "zoom";
+        };
+        "org/gnome/desktop/screensaver".picture-uri = wallpaper;
+
+        "org/gnome/shell".enabled-extensions = ["dash-to-dock@micxgx.gmail.com"];
+
+        # Floating dock at the bottom, app grid button at the end.
+        "org/gnome/shell/extensions/dash-to-dock" = {
+          dock-position = "BOTTOM";
+          extend-height = false;
+          dock-fixed = false;
+          intellihide = true;
+          show-apps-at-top = false;
+          dash-max-icon-size = 40;
+          custom-theme-shrink = true;
+          running-indicator-style = "DOTS";
+          transparency-mode = "FIXED";
+          background-opacity = 0.8;
+        };
+      };
+
       # Noctalia is the niri shell; don't start it inside GNOME.
       systemd.user.services.noctalia.Unit.ConditionEnvironment = "!XDG_CURRENT_DESKTOP=GNOME";
 
