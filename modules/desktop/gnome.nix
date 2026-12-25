@@ -26,7 +26,11 @@
           color-scheme = "prefer-dark";
           accent-color = "purple";
           show-battery-percentage = true;
+          monospace-font-name = "JetBrains Mono 10";
         };
+
+        # Title bars GNOME draws itself (X11 apps).
+        "org/gnome/desktop/wm/preferences".titlebar-font = "JetBrains Mono Bold 10";
 
         # US + Czech (QWERTY) like niri; the layout indicator shows up in the
         # top bar. Switch with Alt+Shift (as in niri) or Super+Space.
@@ -88,7 +92,7 @@
       # put GNOME's defaults back when GNOME starts.
       systemd.user.services.gnome-stock-gtk-settings = {
         Unit = {
-          Description = "Restore stock GTK settings for GNOME";
+          Description = "GTK settings for GNOME (icons, cursor stock; JetBrains Mono UI font)";
           ConditionEnvironment = "XDG_CURRENT_DESKTOP=GNOME";
           Before = ["gnome-session-initialized.target"];
         };
@@ -97,7 +101,8 @@
           ExecStart = toString (pkgs.writeShellScript "gnome-stock-gtk-settings" ''
             gs="${pkgs.glib}/bin/gsettings reset org.gnome.desktop.interface"
             $gs icon-theme
-            $gs font-name
+            # JetBrains Mono for GNOME's UI (niri sets Inter when it starts).
+            ${pkgs.glib}/bin/gsettings set org.gnome.desktop.interface font-name 'JetBrains Mono 10'
             $gs cursor-theme
             $gs cursor-size
             ${pkgs.systemd}/bin/systemctl --user unset-environment XCURSOR_THEME XCURSOR_SIZE
