@@ -13,10 +13,6 @@
         };
       };
 
-      # The gtk module would also write font/icons to dconf, which is shared
-      # with GNOME; gnome.nix owns org/gnome/desktop/interface instead and niri
-      # applies these at startup (niri-gtk-settings in compositor.nix).
-
       home.packages = with pkgs; [
         adwaita-icon-theme
         catppuccin-cursors.mochaDark

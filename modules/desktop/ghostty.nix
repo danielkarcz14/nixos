@@ -1,23 +1,17 @@
 {...}: {
   flake.modules.nixos.desktop = {
     home-manager.users.daniel = {config, ...}: {
-      # Start the single Ghostty instance with niri (home-manager only links the
-      # unit for D-Bus activation, so the first window was a cold start). Tied
-      # to niri.service so it doesn't also start inside GNOME.
       xdg.configFile."systemd/user/niri.service.wants/app-com.mitchellh.ghostty.service".source = "${config.programs.ghostty.package}/share/systemd/user/app-com.mitchellh.ghostty.service";
 
       programs.ghostty = {
         enable = true;
         settings = {
           theme = "light:minimal-light,dark:minimal-dark";
-          # Translucent, blurred background; text itself stays fully opaque.
-          # niri blurs it natively, GNOME via Blur my Shell (see gnome.nix).
           background-opacity = 0.85;
           background-blur = true;
           window-padding-color = "extend";
 
           font-family = "JetBrains Mono";
-          # Title bar in GNOME (niri has none), matching the top bar.
           window-title-font-family = "JetBrains Mono";
           font-size = 13;
 
@@ -27,8 +21,6 @@
 
           window-decoration = "server";
 
-          # Reuse the instance started below, so new windows open instantly
-          # instead of cold-starting GTK every time.
           gtk-single-instance = true;
         };
 

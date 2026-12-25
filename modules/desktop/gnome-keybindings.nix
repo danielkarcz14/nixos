@@ -1,10 +1,6 @@
 {...}: {
-  # GNOME keyboard shortcuts close to the niri ones.
   flake.modules.nixos.desktop = {pkgs, ...}: {
-    # Super+R cycles the focused window's width 1/3 -> 1/2 -> 2/3 like niri;
-    # GNOME has nothing built in for it (small local extension).
     environment.systemPackages = [
-      # JetBrains Mono in the top bar only (stylesheet-only extension).
       (pkgs.runCommand "gnome-shell-extension-panel-font" {} ''
         mkdir -p $out/share/gnome-shell/extensions
         cp -r ${./gnome-panel-font} $out/share/gnome-shell/extensions/panel-font@daniel
@@ -30,7 +26,7 @@
             close = ["<Super>q"];
             toggle-maximized = ["<Super>f"];
             toggle-fullscreen = ["<Super><Shift>f"];
-            begin-resize = []; # Super+R is the niri-resize extension
+            begin-resize = [];
             switch-to-workspace-right = ["<Super>u"];
             switch-to-workspace-left = ["<Super>i"];
             move-to-workspace-right = ["<Super><Control>u"];
@@ -39,14 +35,12 @@
           // perWorkspace (n: lib.nameValuePair "switch-to-workspace-${toString n}" ["<Super>${toString n}"])
           // perWorkspace (n: lib.nameValuePair "move-to-workspace-${toString n}" ["<Super><Shift>${toString n}"]);
 
-        # Super+1..9 launch dock apps by default; free them for workspaces.
         "org/gnome/shell/keybindings" =
           {
             toggle-application-view = ["<Super>d"];
           }
           // perWorkspace (n: lib.nameValuePair "switch-to-application-${toString n}" []);
 
-        # Super+Escape restores shortcuts inhibited by apps by default.
         "org/gnome/mutter/wayland/keybindings".restore-shortcuts = [];
 
         "org/gnome/settings-daemon/plugins/media-keys" = {

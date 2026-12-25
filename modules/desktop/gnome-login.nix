@@ -1,18 +1,11 @@
 {...}: {
-  # GDM login screen styled like the lock screen: softly blurred wallpaper,
-  # the lock screen's translucent entry/user list, dark style, JetBrains Mono,
-  # no logo. GDM ignores user
-  # settings and its background is hard-coded in GNOME Shell's theme, so the
-  # theme is patched to load /etc/gdm/background.jpg (gnome-shell gets built
-  # locally when it updates; changing the image itself needs no rebuild).
   flake.modules.nixos.desktop = {pkgs, ...}: let
-    # Softly blurred wallpaper, barely darkened.
     loginBackground = pkgs.runCommand "gdm-background.jpg" {nativeBuildInputs = [pkgs.imagemagick];} ''
       magick ${./theme/gnome-wallpaper.jpg} -resize 1920x -blur 0x12 -modulate 95 -quality 92 $out
     '';
   in {
     nixpkgs.overlays = [
-      (final: prev: {
+      (_final: prev: {
         gnome-shell = prev.gnome-shell.overrideAttrs (old: {
           nativeBuildInputs = old.nativeBuildInputs ++ [prev.glib.dev];
           postFixup =
@@ -35,9 +28,6 @@
                 background-position: center;
               }
 
-              /* User list and password entry: the lock screen's translucent
-                 white style for every state (GNOME's combined states like
-                 :focus:hover would otherwise fall back to solid grey). */
               .login-dialog .login-dialog-prompt-entry {
                 background-color: rgba(250, 250, 251, 0.1) !important;
                 color: rgba(250, 250, 251, 0.7);
@@ -96,7 +86,6 @@
           accent-color = "purple";
           font-name = "JetBrains Mono 11";
         };
-        # nixpkgs' gdm shows a NixOS logo under the user list by default.
         settings."org/gnome/login-screen" = {
           logo = "";
           fallback-logo = "";

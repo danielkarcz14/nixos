@@ -1,5 +1,4 @@
-{ ... }:
-{
+{...}: {
   flake.modules.nixos.dev = {
     home-manager.users.daniel = {
       programs.git = {
@@ -23,7 +22,7 @@
       programs.lazygit = {
         enable = true;
         settings.git.diffRenderers = [
-          { command = "delta --dark --paging=never"; }
+          {command = "delta --dark --paging=never";}
         ];
       };
     };

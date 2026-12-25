@@ -1,17 +1,10 @@
 {...}: {
   flake.modules.nixos.desktop = {pkgs, ...}: {
     services.xserver.enable = true;
-
-    # GDM: GNOME's lock screen authenticates through it, and it starts niri too.
     services.displayManager.gdm.enable = true;
-
-    # Also enables xdg.portal (gnome + gtk), gnome-keyring and sets niri as
-    # the default session.
     programs.niri.enable = true;
 
     home-manager.users.daniel = {
-      # GTK look for niri only. dconf is shared with GNOME, so these are set
-      # when niri starts (and GNOME puts its defaults back, see gnome.nix).
       systemd.user.services.niri-gtk-settings = {
         Unit = {
           Description = "Apply GTK icon, font and cursor settings for niri";
@@ -43,8 +36,6 @@
         settings = {
           prefer-no-csd = {};
 
-          # Electron apps native on Wayland in niri only: GNOME doesn't draw
-          # titlebars for them, so there they'd get an ugly fallback frame.
           environment.NIXOS_OZONE_WL = "1";
 
           input = {
@@ -113,7 +104,6 @@
             "Mod+Shift+K".move-window-up = {};
             "Mod+Shift+J".move-window-down = {};
 
-            # Monitors: each one has its own workspaces and column strip.
             "Mod+Ctrl+Left".focus-monitor-left = {};
             "Mod+Ctrl+Right".focus-monitor-right = {};
             "Mod+Ctrl+H".focus-monitor-left = {};

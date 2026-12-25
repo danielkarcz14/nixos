@@ -17,8 +17,6 @@
           nrb() { sudo nixos-rebuild boot   --flake "$HOME/nixos-dotfiles#$(hostname)" "$@"; }
           nfu() { nix flake update --flake "$HOME/nixos-dotfiles"; }
           ff()  { fastfetch; }
-
-          faktura() { "$HOME/Downloads/osvc_prehled/fakturace_ds/faktury_vydane/faktura.sh" "$@"; }
         '';
       };
     };

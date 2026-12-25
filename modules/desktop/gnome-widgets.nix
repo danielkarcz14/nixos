@@ -1,7 +1,4 @@
 {...}: {
-  # Pixel desktop widgets for GNOME (Desktop Widgets / azclock extension),
-  # measured from the reference screenshot on the laptop and scaled to each
-  # host's screen so they look the same everywhere.
   flake.modules.nixos.desktop = {
     config,
     pkgs,
@@ -9,8 +6,6 @@
   }: let
     laptop = config.networking.hostName == "nixos-laptop";
 
-    # Logical screen size: laptop 2880x1800 at GNOME's default 5/3 scale,
-    # desktop 3440x1440 at 100 %. The layout below is in laptop units.
     screen =
       if laptop
       then {
@@ -38,8 +33,6 @@
 
     weekdayLetter = i: ''d=$(${date} +%a); d=''${d^^}; echo ''${d:${toString i}:1}'';
 
-    # x/y: top-left (or top-right for right = true) of the text in laptop
-    # pixels; size in pt on the laptop.
     widgets = [
       {
         name = "Time";
@@ -130,7 +123,6 @@
   in {
     home-manager.users.daniel = {lib, ...}: let
       gv = lib.hm.gvariant;
-      # azclock stores widget/element lists as aa{sv}: [{id: <{enabled: <true>}>}]
       enabledList = ids: map (i: [(gv.mkDictionaryEntry [i (gv.mkVariant [(gv.mkDictionaryEntry ["enabled" (gv.mkVariant true)])])])]) ids;
 
       widgetSettings = w: let

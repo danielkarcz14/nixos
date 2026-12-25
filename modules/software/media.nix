@@ -1,12 +1,9 @@
-{ ... }:
-{
-  flake.modules.nixos.software =
-    { pkgs, ... }:
-    {
-      home-manager.users.daniel = {
-        home.packages = with pkgs; [
-          spotify
-        ];
-      };
+{...}: {
+  flake.modules.nixos.software = {pkgs, ...}: {
+    home-manager.users.daniel = {
+      home.packages = with pkgs; [
+        spotify
+      ];
     };
+  };
 }
