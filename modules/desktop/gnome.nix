@@ -14,7 +14,7 @@
     ];
 
     # Pixel font for the desktop widgets.
-    fonts.packages = [pkgs.vt323];
+    fonts.packages = [(pkgs.google-fonts.override {fonts = ["Jersey10"];})];
 
     home-manager.users.daniel = {lib, ...}: let
       wallpaper = "file://${./theme/gnome-wallpaper.jpg}";
