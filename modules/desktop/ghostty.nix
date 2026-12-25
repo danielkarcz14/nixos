@@ -17,6 +17,8 @@
           window-padding-color = "extend";
 
           font-family = "JetBrains Mono";
+          # Title bar in GNOME (niri has none), matching the top bar.
+          window-title-font-family = "JetBrains Mono";
           font-size = 13;
 
           window-padding-x = 14;
