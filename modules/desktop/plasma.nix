@@ -1,9 +1,11 @@
 {inputs, ...}: {
   # KDE Plasma as a second session next to niri, mainly for work: KWin supports
   # _NET_WM_FULLSCREEN_MONITORS, so Citrix fullscreen spans all monitors.
-  # Native KWin behaviour (no tiling scripts), WhiteSur dark theme and a thin
-  # top bar.
-  flake.modules.nixos.desktop = {pkgs, ...}: {
+  # Native KWin behaviour (no tiling scripts) and the WhiteSur dark global theme
+  # as shipped, including its macOS-style top bar.
+  flake.modules.nixos.desktop = {pkgs, ...}: let
+    whitesur = pkgs.whitesur-kde;
+  in {
     services.desktopManager.plasma6.enable = true;
     services.displayManager.defaultSession = "niri";
 
@@ -22,6 +24,7 @@
     environment.systemPackages = with pkgs; [
       whitesur-kde
       whitesur-icon-theme
+      whitesur-cursors
       kdePackages.qtstyleplugin-kvantum
     ];
 
@@ -45,15 +48,16 @@
         enable = true;
 
         workspace = {
+          lookAndFeel = "com.github.vinceliuice.WhiteSur-dark";
           colorScheme = "WhiteSurDark";
           theme = "WhiteSur-dark";
           iconTheme = "WhiteSur-dark";
           widgetStyle = "kvantum-dark";
           cursor = {
-            theme = "catppuccin-mocha-dark-cursors";
+            theme = "WhiteSur-cursors";
             size = 24;
           };
-          wallpaper = "${./theme/wallpaper.jpg}";
+          wallpaper = "${whitesur}/share/wallpapers/WhiteSur-dark/contents/images/3840x2160.jpg";
           splashScreen.theme = "None";
           windowDecorations = {
             library = "org.kde.kwin.aurorae";
@@ -100,32 +104,20 @@
           ];
         };
 
-        # Thin GNOME-style top bar: desktops left, clock centre, tray right.
+        # WhiteSur's own layout (contents/layouts/org.kde.plasma.desktop-layout.js):
+        # macOS-style top bar with app launcher, global menu, tray, clock, search.
+        # Its split clock plasmoid isn't packaged, so the standard clock is used.
         panels = [
           {
             location = "top";
-            height = 28;
+            height = 32;
             floating = false;
             lengthMode = "fill";
-            opacity = "opaque";
             hiding = "none";
             widgets = [
-              {
-                pager.general.showWindowOutlines = false;
-              }
+              {kickoff.icon = "start-here-kde-symbolic";}
+              "org.kde.plasma.appmenu"
               {panelSpacer.expanding = true;}
-              {
-                digitalClock = {
-                  time.format = "24h";
-                  date = {
-                    enable = true;
-                    position = "adaptive";
-                    format.custom = "ddd d. MMM";
-                  };
-                };
-              }
-              {panelSpacer.expanding = true;}
-              {keyboardLayout.displayStyle = "label";}
               {
                 systemTray.items = {
                   shown = [
@@ -134,7 +126,6 @@
                     "org.kde.plasma.battery"
                   ];
                   hidden = [
-                    "org.kde.plasma.keyboardlayout"
                     "org.kde.plasma.clipboard"
                     "org.kde.plasma.devicenotifier"
                     "org.kde.plasma.cameraindicator"
@@ -143,6 +134,17 @@
                   ];
                 };
               }
+              {
+                digitalClock = {
+                  time.format = "24h";
+                  date = {
+                    enable = true;
+                    position = "besideTime";
+                    format.custom = "ddd d. MMM";
+                  };
+                };
+              }
+              "org.kde.milou"
             ];
           }
         ];
