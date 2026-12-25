@@ -1,6 +1,10 @@
 {...}: {
   flake.modules.nixos.desktop = {
-    home-manager.users.daniel = {
+    home-manager.users.daniel = {config, ...}: {
+      # Start the single Ghostty instance with the session (home-manager only
+      # links the unit for D-Bus activation, so the first window was a cold start).
+      xdg.configFile."systemd/user/graphical-session.target.wants/app-com.mitchellh.ghostty.service".source = "${config.programs.ghostty.package}/share/systemd/user/app-com.mitchellh.ghostty.service";
+
       programs.ghostty = {
         enable = true;
         settings = {
@@ -16,6 +20,10 @@
           cursor-style = "block";
 
           window-decoration = "server";
+
+          # Reuse the instance started below, so new windows open instantly
+          # instead of cold-starting GTK every time.
+          gtk-single-instance = true;
         };
 
         themes = {

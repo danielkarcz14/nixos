@@ -8,9 +8,12 @@
       settings.keyboard.layout = "us";
     };
 
-    # Also enables xdg.portal (gnome + gtk) and gnome-keyring. niri stays as a
-    # fallback session; Hyprland (hyprland.nix) is the default.
+    # Also enables xdg.portal (gnome + gtk), gnome-keyring and sets niri as
+    # the default session.
     programs.niri.enable = true;
+
+    # noctalia-greeter lists sessions from /run/current-system/sw/share/wayland-sessions.
+    environment.pathsToLink = ["/share/wayland-sessions"];
 
     services.xserver.xkb = {
       layout = "us,cz";
@@ -63,7 +66,7 @@
           };
 
           cursor = {
-            xcursor-theme = "default";
+            xcursor-theme = "catppuccin-mocha-dark-cursors";
             xcursor-size = 24;
           };
 
@@ -96,6 +99,17 @@
             "Mod+Shift+L".move-column-right = {};
             "Mod+Shift+K".move-window-up = {};
             "Mod+Shift+J".move-window-down = {};
+
+            # Monitors: each one has its own workspaces and column strip.
+            "Mod+Ctrl+Left".focus-monitor-left = {};
+            "Mod+Ctrl+Right".focus-monitor-right = {};
+            "Mod+Ctrl+H".focus-monitor-left = {};
+            "Mod+Ctrl+Shift+Left".move-column-to-monitor-left = {};
+            "Mod+Ctrl+Shift+Right".move-column-to-monitor-right = {};
+            "Mod+Ctrl+Shift+H".move-column-to-monitor-left = {};
+            "Mod+Ctrl+Shift+L".move-column-to-monitor-right = {};
+            "Mod+Shift+Alt+Left".move-workspace-to-monitor-left = {};
+            "Mod+Shift+Alt+Right".move-workspace-to-monitor-right = {};
 
             "Mod+U".focus-workspace-down = {};
             "Mod+I".focus-workspace-up = {};
