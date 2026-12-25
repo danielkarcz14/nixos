@@ -26,11 +26,11 @@
           color-scheme = "prefer-dark";
           accent-color = "purple";
           show-battery-percentage = true;
-          monospace-font-name = "JetBrains Mono 10";
+          monospace-font-name = "JetBrains Mono 11";
         };
 
         # Title bars GNOME draws itself (X11 apps).
-        "org/gnome/desktop/wm/preferences".titlebar-font = "JetBrains Mono Bold 10";
+        "org/gnome/desktop/wm/preferences".titlebar-font = "JetBrains Mono Bold 11";
 
         # US + Czech (QWERTY) like niri; the layout indicator shows up in the
         # top bar. Switch with Alt+Shift (as in niri) or Super+Space.
@@ -102,7 +102,7 @@
             gs="${pkgs.glib}/bin/gsettings reset org.gnome.desktop.interface"
             $gs icon-theme
             # JetBrains Mono for GNOME's UI (niri sets Inter when it starts).
-            ${pkgs.glib}/bin/gsettings set org.gnome.desktop.interface font-name 'JetBrains Mono 10'
+            ${pkgs.glib}/bin/gsettings set org.gnome.desktop.interface font-name 'JetBrains Mono 11'
             $gs cursor-theme
             $gs cursor-size
             ${pkgs.systemd}/bin/systemctl --user unset-environment XCURSOR_THEME XCURSOR_SIZE
