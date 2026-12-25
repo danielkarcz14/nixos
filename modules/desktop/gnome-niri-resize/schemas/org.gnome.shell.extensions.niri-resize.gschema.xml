@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.niri-resize" path="/org/gnome/shell/extensions/niri-resize/">
+    <key type="as" name="cycle-width">
+      <default><![CDATA[['<Super>r']]]></default>
+      <summary>Cycle the focused window's width preset</summary>
+    </key>
+  </schema>
+</schemalist>

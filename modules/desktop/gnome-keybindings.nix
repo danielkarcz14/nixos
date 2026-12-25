@@ -1,6 +1,18 @@
 {...}: {
   # GNOME keyboard shortcuts close to the niri ones.
-  flake.modules.nixos.desktop = {
+  flake.modules.nixos.desktop = {pkgs, ...}: {
+    # Super+R cycles the focused window's width 1/3 -> 1/2 -> 2/3 like niri;
+    # GNOME has nothing built in for it (small local extension).
+    environment.systemPackages = [
+      (pkgs.runCommand "gnome-shell-extension-niri-resize" {nativeBuildInputs = [pkgs.glib];} ''
+        d=$out/share/gnome-shell/extensions/niri-resize@daniel
+        mkdir -p $d
+        cp -r ${./gnome-niri-resize}/. $d/
+        chmod -R u+w $d
+        glib-compile-schemas $d/schemas
+      '')
+    ];
+
     home-manager.users.daniel = {lib, ...}: let
       workspaces = lib.range 1 9;
       perWorkspace = f: lib.listToAttrs (map f workspaces);
@@ -13,7 +25,7 @@
             close = ["<Super>q"];
             toggle-maximized = ["<Super>f"];
             toggle-fullscreen = ["<Super><Shift>f"];
-            begin-resize = ["<Super>r"];
+            begin-resize = []; # Super+R is the niri-resize extension
             switch-to-workspace-right = ["<Super>u"];
             switch-to-workspace-left = ["<Super>i"];
             move-to-workspace-right = ["<Super><Control>u"];
