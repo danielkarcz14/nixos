@@ -6,7 +6,10 @@
   flake.modules.nixos.desktop = {pkgs, ...}: {
     services.desktopManager.gnome.enable = true;
 
-    environment.systemPackages = [pkgs.nordic];
+    environment.systemPackages = [
+      pkgs.nordic
+      pkgs.gnomeExtensions.user-themes
+    ];
 
     home-manager.users.daniel = {
       # Noctalia is the niri shell; don't start it inside GNOME.
