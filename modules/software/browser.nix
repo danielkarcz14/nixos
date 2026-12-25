@@ -42,7 +42,8 @@
           genericName = "Email";
           comment = "Microsoft Outlook Web";
           exec = "chromium --app=https://outlook.office.com --class=Outlook";
-          icon = "ms-outlook";
+          # Absolute path: only Papirus (niri) ships ms-outlook, GNOME uses Adwaita.
+          icon = "${pkgs.papirus-icon-theme}/share/icons/Papirus/64x64/apps/ms-outlook.svg";
           terminal = false;
           categories = [ "Network" "Email" "Office" ];
           startupNotify = true;

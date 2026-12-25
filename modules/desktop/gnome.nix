@@ -41,6 +41,15 @@
           "azclock@azclock.gitlab.com"
         ];
 
+        # Blur behind Ghostty's translucent background (GNOME lacks the blur
+        # protocol niri supports).
+        "org/gnome/shell/extensions/blur-my-shell/applications" = {
+          blur = true;
+          enable-all = false;
+          whitelist = ["com.mitchellh.ghostty"];
+          opacity = 255;
+        };
+
         # Floating dock at the bottom, app grid button at the end.
         "org/gnome/shell/extensions/dash-to-dock" = {
           dock-position = "BOTTOM";

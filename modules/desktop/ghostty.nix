@@ -10,7 +10,10 @@
         enable = true;
         settings = {
           theme = "light:minimal-light,dark:minimal-dark";
-          background-opacity = 1.0;
+          # Translucent, blurred background; text itself stays fully opaque.
+          # niri blurs it natively, GNOME via Blur my Shell (see gnome.nix).
+          background-opacity = 0.85;
+          background-blur = true;
           window-padding-color = "extend";
 
           font-family = "JetBrains Mono";
