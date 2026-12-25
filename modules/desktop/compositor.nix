@@ -1,31 +1,40 @@
 {...}: {
-  flake.modules.nixos.desktop = {config, ...}: {
+  flake.modules.nixos.desktop = {pkgs, ...}: {
     services.xserver.enable = true;
 
-    services.displayManager.noctalia-greeter = {
-      enable = true;
-      passwordlessSyncUsers = ["daniel"];
-      settings.keyboard.layout = "us";
-    };
+    # GDM: GNOME's lock screen authenticates through it, and it starts niri too.
+    services.displayManager.gdm.enable = true;
 
     # Also enables xdg.portal (gnome + gtk), gnome-keyring and sets niri as
     # the default session.
     programs.niri.enable = true;
 
-    # noctalia-greeter lists sessions from /run/current-system/sw/share/wayland-sessions,
-    # so link every installed session (niri, Plasma) there.
-    environment.pathsToLink = ["/share/wayland-sessions"];
-    environment.systemPackages = [config.services.displayManager.sessionData.desktops];
-
-    services.xserver.xkb = {
-      layout = "us,cz";
-      variant = ",qwerty";
-      options = "grp:alt_shift_toggle";
-    };
-
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
     home-manager.users.daniel = {
+      # GTK look for niri only. dconf is shared with GNOME, so these are set
+      # when niri starts (and GNOME puts its defaults back, see gnome.nix).
+      systemd.user.services.niri-gtk-settings = {
+        Unit = {
+          Description = "Apply GTK icon, font and cursor settings for niri";
+          After = ["niri.service"];
+          PartOf = ["niri.service"];
+        };
+        Service = {
+          Type = "oneshot";
+          ExecStart = toString (pkgs.writeShellScript "niri-gtk-settings" ''
+            gs="${pkgs.glib}/bin/gsettings set org.gnome.desktop.interface"
+            $gs icon-theme 'Papirus-Dark'
+            $gs font-name 'Inter 10'
+            $gs cursor-theme 'catppuccin-mocha-dark-cursors'
+            $gs cursor-size 24
+            ${pkgs.systemd}/bin/systemctl --user set-environment \
+              XCURSOR_THEME=catppuccin-mocha-dark-cursors XCURSOR_SIZE=24
+          '');
+        };
+        Install.WantedBy = ["niri.service"];
+      };
+
       wayland.windowManager.niri = {
         enable = true;
         package = null;

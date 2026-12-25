@@ -1,9 +1,10 @@
 {...}: {
   flake.modules.nixos.desktop = {
     home-manager.users.daniel = {config, ...}: {
-      # Start the single Ghostty instance with the session (home-manager only
-      # links the unit for D-Bus activation, so the first window was a cold start).
-      xdg.configFile."systemd/user/graphical-session.target.wants/app-com.mitchellh.ghostty.service".source = "${config.programs.ghostty.package}/share/systemd/user/app-com.mitchellh.ghostty.service";
+      # Start the single Ghostty instance with niri (home-manager only links the
+      # unit for D-Bus activation, so the first window was a cold start). Tied
+      # to niri.service so it doesn't also start inside GNOME.
+      xdg.configFile."systemd/user/niri.service.wants/app-com.mitchellh.ghostty.service".source = "${config.programs.ghostty.package}/share/systemd/user/app-com.mitchellh.ghostty.service";
 
       programs.ghostty = {
         enable = true;

@@ -1,6 +1,6 @@
 {...}: {
   flake.modules.nixos.desktop = {pkgs, ...}: {
-    home-manager.users.daniel = {
+    home-manager.users.daniel = {lib, ...}: {
       gtk = {
         enable = true;
         font = {
@@ -13,16 +13,13 @@
         };
       };
 
-      home.pointerCursor = {
-        enable = true;
-        package = pkgs.catppuccin-cursors.mochaDark;
-        name = "catppuccin-mocha-dark-cursors";
-        size = 24;
-        gtk.enable = true;
-      };
+      # Don't write these to dconf: it's shared with the stock GNOME session.
+      # niri applies them at startup instead (niri-gtk-settings in compositor.nix).
+      dconf.settings."org/gnome/desktop/interface" = lib.mkForce {};
 
       home.packages = with pkgs; [
         adwaita-icon-theme
+        catppuccin-cursors.mochaDark
       ];
     };
   };
