@@ -104,13 +104,13 @@
           ];
         };
 
-        # WhiteSur's own layout (contents/layouts/org.kde.plasma.desktop-layout.js):
-        # macOS-style top bar with app launcher, global menu, tray, clock, search.
-        # Its split clock plasmoid isn't packaged, so the standard clock is used.
+        # WhiteSur's Plasma 6 panel template (plasma/layout-templates/WhiteSurPanel):
+        # macOS-style top bar. Its split clock plasmoid is Plasma 5 only, so the
+        # standard clock shows the date beside the time instead.
         panels = [
           {
             location = "top";
-            height = 32;
+            height = 27;
             floating = false;
             lengthMode = "fill";
             hiding = "none";
@@ -147,6 +147,44 @@
               "org.kde.milou"
             ];
           }
+          # The dock from WhiteSur's screenshots is Latte (latte-dock/WhiteSur.layout.latte,
+          # Plasma 5 only). Same settings as a native panel: bottom centre, 48 px
+          # icons, dodges windows, slightly translucent.
+          {
+            location = "bottom";
+            alignment = "center";
+            lengthMode = "fit";
+            floating = true;
+            height = 60;
+            hiding = "dodgewindows";
+            opacity = "translucent";
+            widgets = [
+              {
+                iconTasks = {
+                  iconsOnly = true;
+                  launchers = [
+                    "applications:org.gnome.Nautilus.desktop"
+                    "applications:firefox.desktop"
+                    "applications:com.mitchellh.ghostty.desktop"
+                    "applications:slack.desktop"
+                    "applications:teams-for-linux.desktop"
+                    "applications:outlook.desktop"
+                    "applications:selfservice.desktop"
+                    "applications:obsidian.desktop"
+                    "applications:clion.desktop"
+                    "applications:spotify.desktop"
+                    "applications:systemsettings.desktop"
+                  ];
+                  appearance = {
+                    showTooltips = true;
+                    highlightWindows = false;
+                    indicateAudioStreams = true;
+                    iconSpacing = "medium";
+                  };
+                };
+              }
+            ];
+          }
         ];
 
         kwin = {
@@ -168,7 +206,6 @@
             KDE.AnimationDurationFactor = 0.5;
           };
           baloofilerc."Basic Settings".Indexing-Enabled = false;
-          kwinrc.Plugins.blurEnabled = false;
         };
 
         hotkeys.commands = {
