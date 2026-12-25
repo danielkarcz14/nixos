@@ -36,33 +36,43 @@
               }
 
               /* User list and password entry: the lock screen's translucent
-                 white style instead of solid grey with an accent ring. */
+                 white style for every state (GNOME's combined states like
+                 :focus:hover would otherwise fall back to solid grey). */
               .login-dialog .login-dialog-prompt-entry {
-                background-color: rgba(250, 250, 251, 0.1);
+                background-color: rgba(250, 250, 251, 0.1) !important;
                 color: rgba(250, 250, 251, 0.7);
               }
               .login-dialog .login-dialog-prompt-entry:hover {
-                background-color: rgba(255, 255, 255, 0.14);
+                background-color: rgba(255, 255, 255, 0.14) !important;
                 color: #fafafb;
               }
-              .login-dialog .login-dialog-prompt-entry:focus {
+              .login-dialog .login-dialog-prompt-entry:focus,
+              .login-dialog .login-dialog-prompt-entry:focus:hover {
                 box-shadow: inset 0 0 0 2px rgba(250, 250, 251, 0.32) !important;
-                background-color: rgba(250, 250, 251, 0.12);
+                background-color: rgba(250, 250, 251, 0.12) !important;
                 color: #fafafb;
+              }
+              .login-dialog .login-dialog-prompt-entry:insensitive {
+                background-color: rgba(250, 250, 251, 0.08) !important;
+                color: rgba(250, 250, 251, 0.5);
               }
               .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item {
-                background-color: rgba(250, 250, 251, 0.1);
+                background-color: rgba(250, 250, 251, 0.1) !important;
               }
               .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:hover {
-                background-color: rgba(255, 255, 255, 0.14);
+                background-color: rgba(255, 255, 255, 0.14) !important;
               }
               .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus,
-              .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected {
+              .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected,
+              .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus:hover,
+              .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected:hover,
+              .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:active:focus {
                 box-shadow: inset 0 0 0 2px rgba(250, 250, 251, 0.32) !important;
-                background-color: rgba(250, 250, 251, 0.12);
+                background-color: rgba(250, 250, 251, 0.14) !important;
               }
-              .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:active {
-                background-color: rgba(250, 250, 251, 0.18);
+              .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:active,
+              .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:active:hover {
+                background-color: rgba(250, 250, 251, 0.18) !important;
               }
               EOF
               done
