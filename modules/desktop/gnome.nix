@@ -48,6 +48,8 @@
           enable-all = false;
           whitelist = ["com.mitchellh.ghostty"];
           opacity = 255;
+          # Keep the blur on the focused window too (default makes it opaque).
+          dynamic-opacity = false;
         };
 
         # Floating dock at the bottom, app grid button at the end.
