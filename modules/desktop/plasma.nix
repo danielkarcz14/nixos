@@ -1,8 +1,8 @@
 {inputs, ...}: {
   # KDE Plasma as a second session next to niri, mainly for work: KWin supports
   # _NET_WM_FULLSCREEN_MONITORS, so Citrix fullscreen spans all monitors.
-  # Native KWin behaviour (no tiling scripts), GNOME Adwaita dark look with a
-  # warm orange accent and a thin top bar.
+  # Native KWin behaviour (no tiling scripts), WhiteSur dark theme and a thin
+  # top bar.
   flake.modules.nixos.desktop = {pkgs, ...}: {
     services.desktopManager.plasma6.enable = true;
     services.displayManager.defaultSession = "niri";
@@ -19,49 +19,13 @@
       plasma-browser-integration
     ];
 
-    # Ready-made global themes to browse in System Settings → Colors & Themes →
-    # Global Theme (the chosen one then gets pinned here).
     environment.systemPackages = with pkgs; [
-      catppuccin-kde
-      nordic
-      qogir-kde
       whitesur-kde
-      sweet-nova
-      utterly-round-plasma-style
+      whitesur-icon-theme
+      kdePackages.qtstyleplugin-kvantum
     ];
 
-    home-manager.users.daniel = {lib, ...}: let
-      # GNOME Adwaita dark palette, accent = GNOME orange.
-      c = {
-        window = "36,36,36"; # #242424
-        view = "30,30,30"; # #1e1e1e
-        header = "48,48,48"; # #303030
-        button = "58,58,58"; # #3a3a3a
-        alt = "42,42,42";
-        text = "255,255,255";
-        dim = "154,154,154";
-        accent = "230,97,0"; # #e66100
-        accentHover = "255,120,0"; # #ff7800
-        link = "255,163,72";
-        red = "237,51,59";
-        yellow = "246,211,45";
-        green = "87,227,137";
-      };
-      colorGroup = bg: altBg: ''
-        BackgroundAlternate=${altBg}
-        BackgroundNormal=${bg}
-        DecorationFocus=${c.accent}
-        DecorationHover=${c.accentHover}
-        ForegroundActive=${c.accentHover}
-        ForegroundInactive=${c.dim}
-        ForegroundLink=${c.link}
-        ForegroundNegative=${c.red}
-        ForegroundNeutral=${c.yellow}
-        ForegroundNormal=${c.text}
-        ForegroundPositive=${c.green}
-        ForegroundVisited=${c.link}
-      '';
-    in {
+    home-manager.users.daniel = {
       imports = [inputs.plasma-manager.homeModules.plasma-manager];
 
       # Noctalia is the niri shell; Plasma brings its own panel.
@@ -71,72 +35,20 @@
       gtk.gtk2.force = true;
       xdg.configFile."fontconfig/conf.d/10-hm-fonts.conf".force = true;
 
-      xdg.dataFile."color-schemes/AdwaitaWarmDark.colors".text = ''
-        [ColorEffects:Disabled]
-        Color=56,56,56
-        ColorAmount=0
-        ColorEffect=0
-        ContrastAmount=0.65
-        ContrastEffect=1
-        IntensityAmount=0.1
-        IntensityEffect=2
-
-        [ColorEffects:Inactive]
-        ChangeSelectionColor=false
-        Enable=false
-
-        [Colors:Button]
-        ${colorGroup c.button c.alt}
-        [Colors:Complementary]
-        ${colorGroup c.view c.window}
-        [Colors:Header]
-        ${colorGroup c.header c.window}
-        [Colors:Header][Inactive]
-        ${colorGroup c.window c.view}
-        [Colors:Selection]
-        BackgroundAlternate=${c.accent}
-        BackgroundNormal=${c.accent}
-        DecorationFocus=${c.accent}
-        DecorationHover=${c.accentHover}
-        ForegroundActive=${c.text}
-        ForegroundInactive=${c.text}
-        ForegroundLink=${c.text}
-        ForegroundNegative=${c.text}
-        ForegroundNeutral=${c.text}
-        ForegroundNormal=${c.text}
-        ForegroundPositive=${c.text}
-        ForegroundVisited=${c.text}
-
-        [Colors:Tooltip]
-        ${colorGroup c.header c.window}
-        [Colors:View]
-        ${colorGroup c.view c.alt}
-        [Colors:Window]
-        ${colorGroup c.window c.alt}
+      # WhiteSur's widget style is a Kvantum theme.
+      xdg.configFile."Kvantum/kvantum.kvconfig".text = ''
         [General]
-        ColorScheme=AdwaitaWarmDark
-        Name=Adwaita Warm Dark
-        shadeSortColumn=true
-
-        [KDE]
-        contrast=4
-
-        [WM]
-        activeBackground=${c.header}
-        activeBlend=${c.header}
-        activeForeground=${c.text}
-        inactiveBackground=${c.window}
-        inactiveBlend=${c.window}
-        inactiveForeground=${c.dim}
+        theme=WhiteSurDark
       '';
 
       programs.plasma = {
         enable = true;
 
         workspace = {
-          colorScheme = "AdwaitaWarmDark";
-          theme = "breeze-dark";
-          iconTheme = "Papirus-Dark";
+          colorScheme = "WhiteSurDark";
+          theme = "WhiteSur-dark";
+          iconTheme = "WhiteSur-dark";
+          widgetStyle = "kvantum-dark";
           cursor = {
             theme = "catppuccin-mocha-dark-cursors";
             size = 24;
@@ -144,8 +56,8 @@
           wallpaper = "${./theme/wallpaper.jpg}";
           splashScreen.theme = "None";
           windowDecorations = {
-            library = "org.kde.breeze";
-            theme = "Breeze";
+            library = "org.kde.kwin.aurorae";
+            theme = "__aurorae__svg__WhiteSur-dark";
           };
         };
 
@@ -240,9 +152,10 @@
             number = 4;
             rows = 1;
           };
+          # macOS-style traffic lights on the left, as WhiteSur intends.
           titlebarButtons = {
-            left = [];
-            right = ["minimize" "maximize" "close"];
+            left = ["close" "minimize" "maximize"];
+            right = [];
           };
         };
 
