@@ -35,6 +35,9 @@
         fi
       '';
 
+      # Apps started from the Noctalia launcher get the same as niri's own.
+      systemd.user.services.noctalia.Service.Environment = ["NIXOS_OZONE_WL=1"];
+
       programs.noctalia = {
         enable = true;
         systemd.enable = true;

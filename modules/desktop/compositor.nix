@@ -9,8 +9,6 @@
     # the default session.
     programs.niri.enable = true;
 
-    environment.sessionVariables.NIXOS_OZONE_WL = "1";
-
     home-manager.users.daniel = {
       # GTK look for niri only. dconf is shared with GNOME, so these are set
       # when niri starts (and GNOME puts its defaults back, see gnome.nix).
@@ -44,6 +42,10 @@
 
         settings = {
           prefer-no-csd = {};
+
+          # Electron apps native on Wayland in niri only: GNOME doesn't draw
+          # titlebars for them, so there they'd get an ugly fallback frame.
+          environment.NIXOS_OZONE_WL = "1";
 
           input = {
             keyboard.xkb = {
