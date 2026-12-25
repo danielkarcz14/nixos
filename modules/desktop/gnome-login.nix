@@ -1,12 +1,13 @@
 {...}: {
-  # GDM login screen styled like the lock screen: blurred wallpaper, dark
-  # style, purple accent, JetBrains Mono. GDM ignores user settings and its
-  # background is hard-coded in GNOME Shell's theme, so the theme is patched
-  # (gnome-shell gets built locally when it updates).
+  # GDM login screen styled like the lock screen: softly blurred wallpaper,
+  # dark style, purple accent, JetBrains Mono, no logo. GDM ignores user
+  # settings and its background is hard-coded in GNOME Shell's theme, so the
+  # theme is patched to load /etc/gdm/background.jpg (gnome-shell gets built
+  # locally when it updates; changing the image itself needs no rebuild).
   flake.modules.nixos.desktop = {pkgs, ...}: let
-    # Same look as the lock screen: blurred and slightly darkened wallpaper.
+    # Softly blurred wallpaper, barely darkened.
     loginBackground = pkgs.runCommand "gdm-background.jpg" {nativeBuildInputs = [pkgs.imagemagick];} ''
-      magick ${./theme/gnome-wallpaper.jpg} -resize 1920x -blur 0x30 -modulate 75 -quality 92 $out
+      magick ${./theme/gnome-wallpaper.jpg} -resize 1920x -blur 0x12 -modulate 95 -quality 92 $out
     '';
   in {
     nixpkgs.overlays = [
@@ -28,7 +29,7 @@
                 cat >> $work/$css <<'EOF'
 
               #lockDialogGroup {
-                background: #222226 url("file://${loginBackground}");
+                background: #222226 url("file:///etc/gdm/background.jpg");
                 background-size: cover;
                 background-position: center;
               }
@@ -45,12 +46,19 @@
       })
     ];
 
+    environment.etc."gdm/background.jpg".source = loginBackground;
+
     programs.dconf.profiles.gdm.databases = [
       {
         settings."org/gnome/desktop/interface" = {
           color-scheme = "prefer-dark";
           accent-color = "purple";
           font-name = "JetBrains Mono 11";
+        };
+        # nixpkgs' gdm shows a NixOS logo under the user list by default.
+        settings."org/gnome/login-screen" = {
+          logo = "";
+          fallback-logo = "";
         };
       }
     ];
